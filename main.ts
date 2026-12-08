@@ -8,6 +8,12 @@ if (text.length < 1 || text.length > 199) {
 }
 
 for (const ch of text) {
+  if ((ch.codePointAt(0) || 0) === 10) {
+    throw new Error("entry text must be a single line");
+  }
+}
+
+for (const ch of text) {
   const n = ch.codePointAt(0) || 0;
   if ((n < 32 && n !== 10) || n === 127) {
     throw new Error("entry text contains a forbidden character");
